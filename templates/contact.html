@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Contact DocConvert — Get Help & Support{% endblock %}
+{% block meta_desc %}Contact the DocConvert team for support, feedback or questions. We reply within 24 hours. Email: awaiskhan.ai.pk@gmail.com{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-tag">Contact</div>
+    <h1 style="font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;color:var(--gray800);margin-bottom:10px">Get in <em style="font-style:italic;color:var(--g3)">Touch</em></h1>
+    <p style="font-size:.95rem;color:var(--gray500);line-height:1.7;max-width:480px">Have a question, found a bug, or want to give feedback? We'd love to hear from you.</p>
+  </div>
+</div>
+<div style="max-width:640px;margin:0 auto;padding:clamp(32px,5vw,56px) clamp(16px,4vw,40px)">
+  <div style="background:var(--gx);border:1.5px solid var(--gp);border-radius:var(--r);padding:32px;text-align:center;margin-bottom:28px">
+    <div style="width:56px;height:56px;background:linear-gradient(135deg,var(--g5),var(--g3));border-radius:50%;display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 4px 14px rgba(5,150,105,.35)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </div>
+    <h2 style="font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--gray800);margin-bottom:8px">Email Us Directly</h2>
+    <p style="font-size:.86rem;color:var(--gray500);margin-bottom:18px">We typically reply within <strong>24 hours</strong>.</p>
+    <a href="mailto:awaiskhan.ai.pk@gmail.com" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--g4),var(--g1));color:#fff;text-decoration:none;padding:12px 28px;border-radius:var(--r-sm);font-weight:600;font-size:.9rem;box-shadow:0 4px 14px rgba(6,78,59,.35)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      awaiskhan.ai.pk@gmail.com
+    </a>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    {% for item in [("🐛","Report a Bug","Found something broken? Tell us exactly what happened."),("💡","Feature Request","Have an idea for a new tool or improvement?"),("🔒","Privacy Question","Questions about how we handle your files?"),("🤝","Partnership","Want to collaborate or integrate our tools?")] %}
+    <div style="background:var(--white);border:1.5px solid var(--gray200);border-radius:var(--r-sm);padding:18px">
+      <div style="font-size:1.4rem;margin-bottom:8px">{{ item[0] }}</div>
+      <h4 style="font-size:.86rem;font-weight:700;color:var(--gray800);margin-bottom:4px">{{ item[1] }}</h4>
+      <p style="font-size:.76rem;color:var(--gray500);line-height:1.6">{{ item[2] }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

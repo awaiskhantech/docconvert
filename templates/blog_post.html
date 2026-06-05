@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | DocConvert Blog{% endblock %}
+{% block meta_desc %}{{ post.excerpt }}{% endblock %}
+{% block og_title %}{{ post.title }}{% endblock %}
+{% block og_desc %}{{ post.excerpt }}{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div style="max-width:760px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+      <span style="font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--gp);color:var(--g2);padding:4px 12px;border-radius:99px">{{ post.tag }}</span>
+      <span style="font-size:.78rem;color:var(--gray400)">{{ post.date }}</span>
+      <span style="font-size:.78rem;color:var(--gray400)">· {{ post.read }}</span>
+    </div>
+    <h1 style="font-family:'DM Serif Display',serif;font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.18;color:var(--gray800);margin-bottom:10px">{{ post.title }}</h1>
+    <p style="font-size:.95rem;color:var(--gray500);line-height:1.7">{{ post.excerpt }}</p>
+  </div>
+</div>
+<div style="max-width:760px;margin:0 auto;padding:clamp(28px,4vw,48px) clamp(16px,4vw,40px)">
+  <div class="content-wrap" style="padding:0">
+    {{ post.body | safe }}
+  </div>
+  <div style="margin-top:40px;padding:24px;background:var(--gx);border:1.5px solid var(--gp);border-radius:var(--r);text-align:center">
+    <p style="font-size:.9rem;font-weight:600;color:var(--g2);margin-bottom:12px">Ready to convert your PDF?</p>
+    <a href="/pdf-to-word" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--g4),var(--g1));color:#fff;text-decoration:none;padding:12px 26px;border-radius:var(--r-sm);font-weight:600;font-size:.88rem;box-shadow:0 4px 14px rgba(6,78,59,.35)">
+      Try DocConvert Free →
+    </a>
+  </div>
+  <div style="margin-top:32px;padding-top:24px;border-top:1px solid var(--gray200)">
+    <p style="font-size:.8rem;color:var(--gray400);margin-bottom:16px">More articles:</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a href="/blog" style="font-size:.8rem;font-weight:500;color:var(--g3);text-decoration:none;background:var(--gp);padding:5px 14px;border-radius:99px">← All Articles</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

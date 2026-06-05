@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Blog — PDF Tips, Guides & How-To Articles | DocConvert{% endblock %}
+{% block meta_desc %}Free PDF guides and tutorials. Learn how to convert, compress, edit and work with PDF and Word documents.{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-tag">Blog</div>
+    <h1 style="font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;color:var(--gray800);margin-bottom:10px">PDF Guides &amp; <em style="font-style:italic;color:var(--g3)">How-To Articles</em></h1>
+    <p style="font-size:.95rem;color:var(--gray500);line-height:1.7;max-width:520px">Everything you need to know about working with PDF and Word documents — free guides written by our team.</p>
+  </div>
+</div>
+<div style="max-width:960px;margin:0 auto;padding:clamp(32px,5vw,56px) clamp(16px,4vw,40px)">
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px">
+    {% for post in posts %}
+    <a href="/blog/{{ post.slug }}" style="display:block;background:var(--white);border:1.5px solid var(--gray200);border-radius:var(--r);padding:24px;text-decoration:none;transition:all .22s;box-shadow:var(--shadow-sm)" onmouseover="this.style.borderColor='var(--g5)';this.style.transform='translateY(-3px)';this.style.boxShadow='var(--shadow-lg)'" onmouseout="this.style.borderColor='var(--gray200)';this.style.transform='none';this.style.boxShadow='var(--shadow-sm)'">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:6px">
+        <span style="display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:var(--gp);color:var(--g2);padding:3px 10px;border-radius:99px">{{ post.tag }}</span>
+        <span style="font-size:.72rem;color:var(--gray400)">{{ post.read }}</span>
+      </div>
+      <h2 style="font-size:.95rem;font-weight:700;color:var(--gray800);margin-bottom:8px;line-height:1.4">{{ post.title }}</h2>
+      <p style="font-size:.78rem;color:var(--gray500);line-height:1.65;margin-bottom:12px">{{ post.excerpt }}</p>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:.72rem;color:var(--gray400)">{{ post.date }}</span>
+        <span style="font-size:.75rem;font-weight:600;color:var(--g3)">Read →</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

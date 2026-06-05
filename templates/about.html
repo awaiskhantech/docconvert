@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}About DocConvert — Free PDF Tools Built for Everyone{% endblock %}
+{% block meta_desc %}DocConvert is a free privacy-first PDF tool suite built by Awais Khan. Convert PDF to Word, extract text, compress PDFs — all server-side, files deleted instantly.{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-tag">About Us</div>
+    <h1 style="font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;color:var(--gray800);margin-bottom:10px">Built for <em style="font-style:italic;color:var(--g3)">accuracy</em>.<br>Designed for everyone.</h1>
+    <p style="font-size:.95rem;color:var(--gray500);line-height:1.7;max-width:520px">DocConvert is a free, privacy-first PDF tool suite. We believe document conversion should be accurate, instant and accessible — without subscriptions or sign-ups.</p>
+  </div>
+</div>
+<div class="content-wrap">
+  <h2>Our Mission</h2>
+  <p>Most PDF converters either produce poor-quality output, add watermarks, require expensive subscriptions, or store your files without clear disclosure. We built DocConvert to be different — server-side accuracy, zero file storage, completely free.</p>
+  <h2>Our Technology</h2>
+  <p>DocConvert is powered by <strong>Python</strong>, <strong>pdfplumber</strong> and <strong>python-docx</strong> running on Google Cloud Run. Our conversion engine reads exact text coordinates, font descriptors and colour data from the PDF, then reconstructs the document faithfully in Word format.</p>
+  <p>Unlike browser-only tools that use JavaScript PDF rendering, our server-side approach gives superior accuracy — especially for text colours, images, tables and complex layouts.</p>
+  <h2>Privacy First</h2>
+  <p>Every uploaded file is processed in an isolated temporary directory and <strong>permanently deleted immediately after conversion</strong>. We never store, read or share your documents. No human ever views your files — processing is fully automated.</p>
+  <h2>About the Developer</h2>
+  <p>DocConvert was built and is maintained by <strong>Awais Khan</strong>, a developer passionate about building useful, honest tools. Based in Pakistan 🇵🇰.</p>
+  <p>For questions, feedback or support, reach out at <a href="mailto:awaiskhan.ai.pk@gmail.com">awaiskhan.ai.pk@gmail.com</a> — typically replied to within 24 hours.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:32px">
+    {% for s in [("100%","Free forever"),("0 seconds","File storage time"),("50 MB","Max file size"),("3","Tools available"),("10+","Articles published"),("SSL","Encrypted transfer")] %}
+    <div style="background:var(--gx);border:1.5px solid var(--gp);border-radius:var(--r-sm);padding:18px;text-align:center">
+      <div style="font-size:1.4rem;font-weight:700;color:var(--g3)">{{ s[0] }}</div>
+      <div style="font-size:.75rem;color:var(--gray500);margin-top:3px">{{ s[1] }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

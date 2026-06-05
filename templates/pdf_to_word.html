@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}PDF to Word Converter — Free Online, No Sign-up | DocConvert{% endblock %}
+{% block meta_desc %}Convert PDF to Word (.docx) free online. Preserves formatting, colours, images, tables and fonts. Server-side accuracy. Files deleted instantly.{% endblock %}
+{% block meta_keys %}pdf to word, pdf to docx, convert pdf to word free, pdf word converter online{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-tag">Free Tool</div>
+    <h1 class="page-hero-h1" style="font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;color:var(--gray800);margin-bottom:10px">PDF to <em>Word</em> Converter</h1>
+    <p class="page-hero-p" style="font-size:.95rem;color:var(--gray500);line-height:1.7;max-width:520px">Convert any PDF to an editable .docx file. Preserves text colours, images, tables, bold, italic, headings and alignment. 100% free, no sign-up, files deleted instantly.</p>
+  </div>
+</div>
+
+<div class="converter-wrap">
+  <div class="converter-card">
+    <div class="card-head">
+      <div class="card-head-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <div><h2>PDF → Word (.docx)</h2><div class="card-head-sub">Server-side · Max 50 MB · Files auto-deleted</div></div>
+    </div>
+    <div class="card-body">
+      <div id="dropZone">
+        <input type="file" id="fileInput" accept=".pdf"/>
+        <div class="drop-ring"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+        <div class="drop-title">Drop your PDF here</div>
+        <div class="drop-hint">or <strong>click to browse</strong> · Max 50 MB</div>
+      </div>
+      <div id="fileInfo"><div class="f-icon">PDF</div><div class="f-meta"><div class="f-name" id="fName"></div><div class="f-size" id="fSize"></div></div><button id="removeBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+      <div class="opts">
+        <label class="opt sel" id="opt-best"><input type="radio" name="mode" value="best" checked/><div class="opt-radio"></div><div class="opt-text"><strong>⭐ Best Quality</strong><span>Colours, images, tables, all styles</span></div></label>
+        <label class="opt" id="opt-fast"><input type="radio" name="mode" value="fast"/><div class="opt-radio"></div><div class="opt-text"><strong>⚡ Fast Mode</strong><span>Clean text, instant output</span></div></label>
+      </div>
+      <div id="errBox"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span id="errMsg"></span></div>
+      <button id="cvtBtn" class="cvt-btn" disabled data-label='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Convert to Word (.docx)'>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        Convert to Word (.docx)
+      </button>
+      <div id="progWrap"><div class="prog-header"><span>Converting…</span><span id="progPct">0%</span></div><div class="prog-track"><div id="progBar"></div></div><div id="progLabel"></div></div>
+      <div id="resultBox"><div class="result-inner">
+        <div class="check-ring"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="res-title">Conversion Complete!</div>
+        <div class="res-sub">Your Word document is ready — formatting preserved.</div>
+        <div class="stats">
+          <div><span class="stat-val" id="stPages">—</span><span class="stat-lbl">Pages</span></div>
+          <div><span class="stat-val" id="stWords">—</span><span class="stat-lbl">Words</span></div>
+          <div><span class="stat-val" id="stImgs">—</span><span class="stat-lbl">Images</span></div>
+          <div><span class="stat-val" id="stSize">—</span><span class="stat-lbl">Size</span></div>
+        </div>
+        <a id="dlBtn" class="dl-btn" href="#" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .docx</a><br/>
+        <button class="cvt-again" id="cvtAgain">Convert Another</button>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SEO content -->
+<section style="background:var(--gray50);border-top:1px solid var(--gray100);padding:clamp(40px,5vw,64px) clamp(16px,4vw,56px)">
+  <div style="max-width:760px;margin:0 auto">
+    <h2 style="font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--gray800);margin-bottom:20px">What DocConvert Preserves</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      {% for f in ["✅ Text alignment (left, centre, right)","✅ Font sizes and heading levels","✅ Bold, italic text styling","✅ Exact text colours (RGB/CMYK)","✅ Images at full resolution","✅ Tables with borders","✅ Bullet and numbered lists","✅ Paragraph spacing"] %}
+      <div style="font-size:.84rem;color:var(--gray600);padding:8px 0">{{ f }}</div>
+      {% endfor %}
+    </div>
+    <p style="font-size:.84rem;color:var(--gray500);margin-top:20px;line-height:1.75">
+      Our server-side Python engine uses pdfplumber to analyse every text element with its exact X/Y coordinates, font descriptor and colour data — then reconstructs the document faithfully in Word format using python-docx. <a href="/blog/how-to-convert-pdf-to-word" style="color:var(--g3)">Learn more →</a>
+    </p>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}<script>initConverter('/api/convert/pdf-to-word');</script>{% endblock %}

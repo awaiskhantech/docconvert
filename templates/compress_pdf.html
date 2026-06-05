@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Compress PDF Free — Reduce File Size Online | DocConvert{% endblock %}
+{% block meta_desc %}Compress PDF files free online. Reduce file size for email and upload without losing quality. No sign-up. Files deleted instantly.{% endblock %}
+{% block meta_keys %}compress pdf, reduce pdf size, pdf compressor online free, shrink pdf{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-tag">Free Tool</div>
+    <h1 style="font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;color:var(--gray800);margin-bottom:10px"><em style="font-style:italic;color:var(--g3)">Compress</em> PDF Online</h1>
+    <p style="font-size:.95rem;color:var(--gray500);line-height:1.7;max-width:520px">Reduce your PDF file size for email, WhatsApp or uploading. Server-side compression using stream optimisation. Free, no sign-up, files deleted instantly.</p>
+  </div>
+</div>
+
+<div class="converter-wrap">
+  <div class="converter-card">
+    <div class="card-head">
+      <div class="card-head-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+      <div><h2>Compress PDF</h2><div class="card-head-sub">Stream optimisation · Max 50 MB · Files auto-deleted</div></div>
+    </div>
+    <div class="card-body">
+      <div id="dropZone">
+        <input type="file" id="fileInput" accept=".pdf"/>
+        <div class="drop-ring"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+        <div class="drop-title">Drop your PDF here</div>
+        <div class="drop-hint">or <strong>click to browse</strong> · Max 50 MB</div>
+      </div>
+      <div id="fileInfo"><div class="f-icon">PDF</div><div class="f-meta"><div class="f-name" id="fName"></div><div class="f-size" id="fSize"></div></div><button id="removeBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+      <div id="errBox"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span id="errMsg"></span></div>
+      <button id="cvtBtn" class="cvt-btn" disabled data-label="Compress PDF">Compress PDF</button>
+      <div id="progWrap"><div class="prog-header"><span>Compressing…</span><span id="progPct">0%</span></div><div class="prog-track"><div id="progBar"></div></div><div id="progLabel"></div></div>
+      <div id="resultBox"><div class="result-inner">
+        <div class="check-ring"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="res-title">Compression Complete!</div>
+        <div class="res-sub">Your compressed PDF is ready to download.</div>
+        <div class="stats">
+          <div><span class="stat-val" id="stPages">—</span><span class="stat-lbl">Pages</span></div>
+          <div><span class="stat-val" id="stWords">—</span><span class="stat-lbl"> </span></div>
+          <div><span class="stat-val" id="stImgs">—</span><span class="stat-lbl">Saved</span></div>
+          <div><span class="stat-val" id="stSize">—</span><span class="stat-lbl">New Size</span></div>
+        </div>
+        <a id="dlBtn" class="dl-btn" href="#" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Compressed PDF</a><br/>
+        <button class="cvt-again" id="cvtAgain">Compress Another</button>
+      </div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script>initConverter('/api/convert/compress-pdf');</script>{% endblock %}

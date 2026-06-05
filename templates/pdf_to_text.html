@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}PDF to Text Extractor — Free Online | DocConvert{% endblock %}
+{% block meta_desc %}Extract all text from any PDF file free online. Get a clean .txt file instantly. No sign-up required. Files deleted immediately after extraction.{% endblock %}
+{% block meta_keys %}pdf to text, extract text from pdf, pdf text extractor, pdf to txt free{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-tag">Free Tool</div>
+    <h1 style="font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;color:var(--gray800);margin-bottom:10px">PDF to <em style="font-style:italic;color:var(--g3)">Text</em> Extractor</h1>
+    <p style="font-size:.95rem;color:var(--gray500);line-height:1.7;max-width:520px">Extract all text from any PDF into a clean plain-text file. Perfect for data analysis, searching, copy-editing or feeding content into other tools.</p>
+  </div>
+</div>
+
+<div class="converter-wrap">
+  <div class="converter-card">
+    <div class="card-head">
+      <div class="card-head-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></div>
+      <div><h2>PDF → Plain Text (.txt)</h2><div class="card-head-sub">Extracts all text per page · Max 50 MB · Files auto-deleted</div></div>
+    </div>
+    <div class="card-body">
+      <div id="dropZone">
+        <input type="file" id="fileInput" accept=".pdf"/>
+        <div class="drop-ring"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+        <div class="drop-title">Drop your PDF here</div>
+        <div class="drop-hint">or <strong>click to browse</strong> · Max 50 MB</div>
+      </div>
+      <div id="fileInfo"><div class="f-icon">PDF</div><div class="f-meta"><div class="f-name" id="fName"></div><div class="f-size" id="fSize"></div></div><button id="removeBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+      <div id="errBox"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span id="errMsg"></span></div>
+      <button id="cvtBtn" class="cvt-btn" disabled data-label="Extract Text from PDF">Extract Text from PDF</button>
+      <div id="progWrap"><div class="prog-header"><span>Extracting…</span><span id="progPct">0%</span></div><div class="prog-track"><div id="progBar"></div></div><div id="progLabel"></div></div>
+      <div id="resultBox"><div class="result-inner">
+        <div class="check-ring"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="res-title">Text Extracted!</div>
+        <div class="res-sub">Your plain-text file is ready to download.</div>
+        <div class="stats">
+          <div><span class="stat-val" id="stPages">—</span><span class="stat-lbl">Pages</span></div>
+          <div><span class="stat-val" id="stWords">—</span><span class="stat-lbl">Words</span></div>
+          <div><span class="stat-val" id="stImgs">—</span><span class="stat-lbl"> </span></div>
+          <div><span class="stat-val" id="stSize">—</span><span class="stat-lbl">File Size</span></div>
+        </div>
+        <a id="dlBtn" class="dl-btn" href="#" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download .txt</a><br/>
+        <button class="cvt-again" id="cvtAgain">Extract Another</button>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<section style="background:var(--gray50);border-top:1px solid var(--gray100);padding:clamp(40px,5vw,64px) clamp(16px,4vw,56px)">
+  <div style="max-width:760px;margin:0 auto">
+    <h2 style="font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--gray800);margin-bottom:14px">When to Use PDF to Text</h2>
+    <ul style="padding-left:20px">
+      {% for u in ["Copying large amounts of text without selecting manually","Feeding PDF content into AI tools or chatbots","Searching through many PDF documents at once","Preparing PDF content for translation software","Data extraction and analysis pipelines","Archiving document content in lightweight format"] %}
+      <li style="font-size:.86rem;color:var(--gray600);line-height:1.8;margin-bottom:6px">{{ u }}</li>
+      {% endfor %}
+    </ul>
+    <p style="font-size:.83rem;color:var(--gray400);margin-top:16px">Note: PDF to Text works best with digitally created PDFs. Scanned documents require OCR processing first. <a href="/blog/how-to-extract-text-from-pdf" style="color:var(--g3)">Learn more →</a></p>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}<script>initConverter('/api/convert/pdf-to-text');</script>{% endblock %}
